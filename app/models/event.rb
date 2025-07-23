@@ -17,8 +17,9 @@ class Event < ApplicationRecord
 
   has_many :results, dependent: :destroy
   has_many :error_logs, dependent: :destroy
-  has_one_attached :cover_image
-  has_many_attached :gallery_images
+  has_one_attached :cover_image, dependent: :purge_later
+  has_many_attached :gallery_images, dependent: :purge_later
+
 
 
   validates :title, :start_date, :end_date, presence: true
