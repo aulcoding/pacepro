@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   get 'home', to: 'pages#home'
   get 'about', to: 'pages#about'
   get 'services', to: 'pages#services'
-  get 'events', to: 'pages#events'
+  get 'event_info', to: 'pages#events'
   resources :events, only: [:show]
 
   root 'pages#home'
