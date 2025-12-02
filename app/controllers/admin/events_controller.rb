@@ -14,7 +14,7 @@ class Admin::EventsController < Admin::BaseController
     @results = @event.results
                     .order(Arel.sql("(raw_data ->> 'Position')::int ASC"))
     if @selected_category.present?
-      @results = @results.select { |r| r["Category"] == @selected_category }
+      @results = @results.where("raw_data ->> 'Category' = ?", @selected_category)
     end
   end
 
